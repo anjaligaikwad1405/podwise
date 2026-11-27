@@ -1,4 +1,4 @@
-import { DayOfWeek } from "@prisma/client";
+import { CompOffStatus, DayOfWeek, LeaveStatus, LeaveType } from "@prisma/client";
 
 export const seedEmployees = [
   { id: "emp_nc_1", employeeCode: "PW-001", firstName: "Avery", lastName: "Reed", email: "avery.reed@podwise.demo", title: "Operations Specialist" },
@@ -113,3 +113,108 @@ export const seedCoverageRequirements = [
 export const weekdays: DayOfWeek[] = [
   DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY, DayOfWeek.FRIDAY,
 ];
+
+const weekends: DayOfWeek[] = [DayOfWeek.SATURDAY, DayOfWeek.SUNDAY];
+const weekdayRule = (processId: string) =>
+  weekdays.map((dayOfWeek) => ({ processId, dayOfWeek, isWorkingDay: true, startTime: "09:00", endTime: "17:00" }));
+const weekendRule = (processId: string) =>
+  weekends.map((dayOfWeek) => ({ processId, dayOfWeek, isWorkingDay: false }));
+
+export const seedWorkingRules = [
+  ...[DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY].flatMap((dayOfWeek) => [
+    { processId: "proc_nc_intake", dayOfWeek, isWorkingDay: true, startTime: "09:00", endTime: "17:00" },
+    { processId: "proc_nc_billing", dayOfWeek, isWorkingDay: false },
+  ]),
+  ...[DayOfWeek.TUESDAY, DayOfWeek.THURSDAY].flatMap((dayOfWeek) => [
+    { processId: "proc_nc_billing", dayOfWeek, isWorkingDay: true, startTime: "09:00", endTime: "17:00" },
+    { processId: "proc_nc_intake", dayOfWeek, isWorkingDay: false },
+  ]),
+  ...weekends.flatMap((dayOfWeek) => [
+    { processId: "proc_nc_intake", dayOfWeek, isWorkingDay: false },
+    { processId: "proc_nc_billing", dayOfWeek, isWorkingDay: false },
+  ]),
+  ...[...weekdays, DayOfWeek.SATURDAY].map((dayOfWeek) => ({
+    processId: "proc_om_chat", dayOfWeek, isWorkingDay: true, startTime: "08:00", endTime: "20:00",
+  })),
+  { processId: "proc_om_chat", dayOfWeek: DayOfWeek.SUNDAY, isWorkingDay: false },
+  ...weekdayRule("proc_om_returns"),
+  ...weekendRule("proc_om_returns"),
+  ...weekdayRule("proc_om_escalations"),
+  ...weekendRule("proc_om_escalations"),
+  ...[DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY, DayOfWeek.THURSDAY, DayOfWeek.FRIDAY, DayOfWeek.SATURDAY].flatMap((dayOfWeek) => [
+    { processId: "proc_pf_moderation", dayOfWeek, isWorkingDay: true, startTime: "10:00", endTime: "18:00" },
+    { processId: "proc_pf_coaching", dayOfWeek, isWorkingDay: true, startTime: "10:00", endTime: "18:00" },
+  ]),
+  ...[DayOfWeek.SUNDAY, DayOfWeek.MONDAY].flatMap((dayOfWeek) => [
+    { processId: "proc_pf_moderation", dayOfWeek, isWorkingDay: false },
+    { processId: "proc_pf_coaching", dayOfWeek, isWorkingDay: false },
+  ]),
+] as const;
+
+export const seedWeeklyOffs: Array<[string, DayOfWeek]> = [
+  ["emp_nc_1", DayOfWeek.SATURDAY], ["emp_nc_1", DayOfWeek.SUNDAY],
+  ["emp_om_1", DayOfWeek.SUNDAY], ["emp_om_2", DayOfWeek.SATURDAY], ["emp_om_3", DayOfWeek.SUNDAY],
+  ["emp_008", DayOfWeek.SUNDAY], ["emp_009", DayOfWeek.SATURDAY], ["emp_010", DayOfWeek.SUNDAY],
+  ["emp_011", DayOfWeek.SATURDAY], ["emp_012", DayOfWeek.SUNDAY], ["emp_013", DayOfWeek.SATURDAY],
+  ["emp_014", DayOfWeek.SUNDAY], ["emp_015", DayOfWeek.SATURDAY], ["emp_016", DayOfWeek.SUNDAY],
+  ["emp_017", DayOfWeek.SATURDAY], ["emp_018", DayOfWeek.SUNDAY], ["emp_019", DayOfWeek.SATURDAY],
+  ["emp_020", DayOfWeek.SUNDAY], ["emp_021", DayOfWeek.MONDAY], ["emp_022", DayOfWeek.SATURDAY],
+  ["emp_023", DayOfWeek.SUNDAY], ["emp_024", DayOfWeek.SATURDAY], ["emp_025", DayOfWeek.SUNDAY],
+  ["emp_026", DayOfWeek.SATURDAY], ["emp_027", DayOfWeek.SUNDAY], ["emp_028", DayOfWeek.SATURDAY],
+  ["emp_029", DayOfWeek.SUNDAY], ["emp_030", DayOfWeek.MONDAY], ["emp_031", DayOfWeek.SATURDAY],
+  ["emp_032", DayOfWeek.SUNDAY], ["emp_pf_1", DayOfWeek.SUNDAY], ["emp_pf_2", DayOfWeek.MONDAY],
+  ["emp_pf_3", DayOfWeek.SUNDAY],
+];
+
+export const seedPublicHolidays = [
+  { brandId: "brand_orbitmart", date: "2026-12-25", name: "Christmas Day", isActive: true },
+  { brandId: "brand_novacare", date: "2026-12-25", name: "Christmas Day", isActive: true },
+  { brandId: "brand_pulsefit", date: "2026-12-31", name: "Year End Break", isActive: true },
+] as const;
+
+export const seedAvailability = [
+  { employeeId: "emp_015", dayOfWeek: DayOfWeek.MONDAY, isAvailable: false, notes: "Cross-brand training day" },
+  { employeeId: "emp_024", date: "2026-12-16", isAvailable: false, notes: "Personal appointment" },
+] as const;
+
+export const seedLeaveRequests = [
+  {
+    employeeId: "emp_om_2",
+    type: LeaveType.PLANNED,
+    status: LeaveStatus.APPROVED,
+    startDate: "2026-12-14",
+    endDate: "2026-12-15",
+    reason: "Family event",
+    approvedBy: "manager@podwise.demo",
+    approvedAt: "2026-11-20T10:00:00.000Z",
+  },
+  {
+    employeeId: "emp_019",
+    type: LeaveType.PLANNED,
+    status: LeaveStatus.PENDING,
+    startDate: "2026-12-22",
+    endDate: "2026-12-22",
+    reason: "Personal day",
+  },
+] as const;
+
+export const seedCompOffs = [
+  {
+    employeeId: "emp_011",
+    date: "2026-12-18",
+    status: CompOffStatus.AVAILABLE,
+    reason: "Worked weekend support",
+    earnedDate: "2026-11-28",
+    approvedBy: "manager@podwise.demo",
+    approvedAt: "2026-11-29T09:00:00.000Z",
+  },
+  {
+    employeeId: "emp_pf_2",
+    date: "2026-12-24",
+    status: CompOffStatus.AVAILABLE,
+    reason: "Extra shift coverage",
+    earnedDate: "2026-12-05",
+    approvedBy: "manager@podwise.demo",
+    approvedAt: "2026-12-06T09:00:00.000Z",
+  },
+] as const;
