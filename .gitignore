@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.next-e2e-*/
 /out/
 
 # production
@@ -43,5 +44,6 @@ next-env.d.ts
 
 # E2E disposable db metadata
 .e2e-enforced-db.json
+.e2e-general-db.json
 playwright-report/
 test-results/

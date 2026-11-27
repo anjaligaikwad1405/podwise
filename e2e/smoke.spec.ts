@@ -52,4 +52,7 @@ test("roster detail shows heatmap/conflicts/history and export endpoint works", 
   const res = await request.get(`/api/rosters/${id}/export?type=assignments&format=csv`);
   expect(res.status()).toBe(200);
   expect((await res.headers())["content-type"]).toContain("text/csv");
+  const csv = await res.text();
+  expect(csv).toMatch(/^date,employeeCode,employeeName,brand,process,pod,source,notes/);
+  expect(csv).toContain("PW-");
 });

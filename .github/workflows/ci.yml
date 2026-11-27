@@ -42,12 +42,6 @@ jobs:
       - name: Generate Prisma client
         run: npm run db:generate
 
-      - name: Deploy migrations
-        run: npm run db:deploy
-
-      - name: Seed database
-        run: npm run db:seed
-
       - name: Typecheck
         run: npm run typecheck
 
@@ -64,4 +58,4 @@ jobs:
         run: npm run build
 
       - name: E2E tests
-        run: npm run test:e2e
+        run: npm run test:e2e:all

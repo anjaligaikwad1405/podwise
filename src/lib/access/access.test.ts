@@ -45,4 +45,25 @@ describe("RBAC permissions", () => {
     expect(roleHasAnyPermission("VIEWER", ["rosters:edit", "rosters:view"])).toBe(true);
     expect(roleHasAnyPermission("VIEWER", ["rosters:edit", "rosters:publish"])).toBe(false);
   });
+
+  it.each([
+    ["ADMIN", [
+      "dashboard:view", "employees:view", "employees:manage", "brands:view", "brands:manage",
+      "pods:view", "pods:manage", "processes:manage", "staffing:configure", "rosters:view",
+      "rosters:generate", "rosters:edit", "rosters:override", "rosters:validate", "rosters:publish",
+      "scenarios:view", "scenarios:manage", "scenarios:apply", "users:manage", "audit:view",
+    ]],
+    ["MANAGER", [
+      "dashboard:view", "employees:view", "employees:manage", "brands:view", "brands:manage",
+      "pods:view", "pods:manage", "processes:manage", "staffing:configure", "rosters:view",
+      "rosters:generate", "rosters:edit", "rosters:override", "rosters:validate", "rosters:publish",
+      "scenarios:view", "scenarios:manage", "scenarios:apply", "audit:view",
+    ]],
+    ["VIEWER", [
+      "dashboard:view", "employees:view", "brands:view", "pods:view", "rosters:view",
+      "scenarios:view", "audit:view",
+    ]],
+  ] as const)("matches the complete %s permission policy", (role, expectedPermissions) => {
+    expect([...listPermissionsForRole(role)].sort()).toEqual([...expectedPermissions].sort());
+  });
 });

@@ -64,7 +64,7 @@ Podwise models these constraints explicitly, generates deterministic rosters, su
 | Styling | Tailwind CSS 4 | UI styling |
 | Validation | Zod | Input validation at boundaries |
 | Unit testing | Vitest + Testing Library | Unit/component/domain tests |
-| E2E testing | Playwright | Smoke browser tests |
+| E2E testing | Playwright | Isolated general smoke and enforced-auth/RBAC browser tests |
 | Date utilities | date-fns | Deterministic date handling |
 | CI | GitHub Actions | Automated checks |
 
@@ -188,10 +188,10 @@ Migrations in repo:
 - `20261125000000_init`
 - `20261125101218_employee_preference_weight`
 - `20261125105139_audit_log`
+- `20261126184610_auth_rbac`
+- `20261127000000_rate_limit`
 
-Verification in this environment:
-- `npx prisma migrate status` reports database schema up to date (3 migrations) against local Postgres.
-- `npm test` includes `src/lib/scheduling/seed-integration.test.ts`, which verifies DB-generated December 2026 roster parity with the in-memory engine when `DATABASE_URL` is configured.
+The database-backed parity test runs its seed against a dedicated disposable database when local PostgreSQL is configured; it does not read the developer database's existing roster.
 
 ## 13. Test Instructions
 
@@ -199,13 +199,12 @@ Verification in this environment:
 npm run typecheck
 npm run lint
 npm test
-npm run test:e2e      # requires Playwright browsers + running app/DB; CI installs browsers
-npm run test:e2e:ui   # local Playwright UI mode
+npm run test:e2e:general  # general smoke suite on its own disposable, seeded database
+npm run test:e2e:enforced # enforced-auth/RBAC suite on a separate disposable database
+npm run test:e2e:all      # run both suites in order
 ```
 
-Current automated checks (latest local run, 2026-11-27, Phase 2): `typecheck` pass, `lint` pass, `vitest` pass (**15 files, 81 tests**), `build` pass. Build emitted a non-blocking Next.js warning: `middleware` file convention is deprecated; use `proxy`.
-
-E2E status: Playwright config and smoke tests are present (`e2e/smoke.spec.ts`), CI workflow installs Chromium and runs e2e. E2E was not executed in this local audit pass.
+The general `test:e2e` alias does not include enforced-auth tests. See [docs/E2E_TESTING.md](docs/E2E_TESTING.md) for local prerequisites, failure investigation, explicit cleanup, and conflict resolution.
 
 ## 14. Deployment Instructions
 

@@ -1,0 +1,156 @@
+{
+  "planHash": "a886c9aaf18d98a15ed2d909c70e7b9b195e9f1b5ae39fe31faaeea70f38a9ca",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-11-27T08:23:43.8571720Z",
+  "retryCount": 1,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 7231,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "typecheck",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E podwise@0.1.0 typecheck\r\n\u003E tsc --noEmit\r\n\r\n",
+        "durationMs": 4330
+      },
+      {
+        "name": "lint",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E podwise@0.1.0 lint\r\n\u003E eslint\r\n\r\n",
+        "durationMs": 14171
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E podwise@0.1.0 test\r\n\u003E vitest run\r\n\r\n\r\n\u001B[1m\u001B[46m RUN \u001B[49m\u001B[22m \u001B[36mv3.2.7 \u001B[39m\u001B[90mC:/Users/ANJALI/Desktop/Podwise\u001B[39m\r\n\r\n \u001B[32m\u2713\u001B[39m src/lib/utils.test.ts \u001B[2m(\u001B[22m\u001B[2m2 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[32m 16\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m src/lib/actions/rosters.safeguards.test.ts \u001B[2m(\u001B[22m\u001B[2m7 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[32m 18\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m src/lib/scheduling/generator.test.ts \u001B[2m(\u001B[22m\u001B[2m8 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[32m 38\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m src/lib/seed-production.test.ts \u001B[2m(\u001B[22m\u001B[2m2 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[32m 216\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m src/lib/access/session.test.ts \u001B[2m(\u001B[22m\u001B[2m8 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[32m 21\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m src/lib/scheduling/compliance.test.ts \u001B[2m(\u001B[22m\u001B[2m18 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[32m 118\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m src/lib/seed-data.test.ts \u001B[2m(\u001B[22m\u001B[2m9 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[32m 103\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m src/lib/scenarios/whatif.test.ts \u001B[2m(\u001B[22m\u001B[2m3 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[32m 165\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m src/lib/validators.test.ts \u001B[2m(\u001B[22m\u001B[2m4 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[32m 23\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m src/lib/data-model.test.ts \u001B[2m(\u001B[22m\u001B[2m3 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[32m 5\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m src/lib/access/access.test.ts \u001B[2m(\u001B[22m\u001B[2m8 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[32m 9\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m src/lib/rate-limit.test.ts \u001B[2m(\u001B[22m\u001B[2m3 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[32m 9\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m src/app/api/rosters/[id]/export/route.test.ts \u001B[2m(\u001B[22m\u001B[2m2 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[32m 10\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m src/lib/scheduling/db-integration.test.ts \u001B[2m(\u001B[22m\u001B[2m6 tests\u001B[22m\u001B[2m)\u001B[22m\u001B[33m 8575\u001B[2mms\u001B[22m\u001B[39m\r\n   \u001B[33m\u001B[2m\u2713\u001B[22m\u001B[39m DB-backed scheduling integration (disposable Postgres)\u001B[2m \u003E \u001B[22m1. single-resource brand with available employee produces valid coverage \u001B[33m 337\u001B[2mms\u001B[22m\u001B[39m\r\n   \u001B[33m\u001B[2m\u2713\u001B[22m\u001B[39m DB-backed scheduling integration (disposable Postgres)\u001B[2m \u003E \u001B[22m13-15. conflicting assignments, manual override/audit persistence, backup suggestions in result \u001B[33m 394\u001B[2mms\u001B[22m\u001B[39m\r\n   \u001B[33m\u001B[2m\u2713\u001B[22m\u001B[39m DB-backed scheduling integration (disposable Postgres)\u001B[2m \u003E \u001B[22m16-20. backup suggestions, regeneration preserves manual, published protection state, publish revalidation, scenario isolation \u001B[33m 329\u001B[2mms\u001B[22m\u001B[39m\r\n \u001B[32m\u2713\u001B[39m src/lib/scheduling/seed-integration.test.ts \u001B[2m(\u001B[22m\u001B[2m1 test\u001B[22m\u001B[2m)\u001B[22m\u001B[33m 8554\u001B[2mms\u001B[22m\u001B[39m\r\n   \u001B[33m\u001B[2m\u2713\u001B[22m\u001B[39m seed roster integration (requires local PostgreSQL)\u001B[2m \u003E \u001B[22misolated seeded December 2026 roster matches in-memory engine counts \u001B[33m 8551\u001B[2mms\u001B[22m\u001B[39m\r\n\r\n\u001B[2m Test Files \u001B[22m \u001B[1m\u001B[32m15 passed\u001B[39m\u001B[22m\u001B[90m (15)\u001B[39m\r\n\u001B[2m      Tests \u001B[22m \u001B[1m\u001B[32m84 passed\u001B[39m\u001B[22m\u001B[90m (84)\u001B[39m\r\n\u001B[2m   Start at \u001B[22m 13:52:03\r\n\u001B[2m   Duration \u001B[22m 47.14s\u001B[2m (transform 1.97s, setup 0ms, collect 6.80s, tests 17.88s, environment 395.24s, prepare 19.33s)\u001B[22m\r\n\r\n",
+        "durationMs": 58422,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 84,
+          "testsPassed": 84,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "health-endpoint-200",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n{\u0022ok\u0022:true,\u0022db\u0022:\u0022ok\u0022,\u0022timestamp\u0022:\u00222026-11-27T08:23:43.299Z\u0022}\n--- server output ---\n\u25B2 Next.js 16.4.6 (Turbopack)\r\n- Local:         http://127.0.0.1:3000\r\n- Network:       http://127.0.0.1:3000\r\n- Environments: .env\r\n\u2713 Ready in 15.0s\r\n\u2713 Running next.config.ts took 1735ms\r\n\u25CB Compiling proxy ...\r\n- Cache Components enabled\r\n- Partial Prefetching enabled\r\n\r\n GET /api/health 200 in 1166ms (next.js: 248ms, proxy.ts: 853ms, application-code: 65ms)\r\n",
+        "durationMs": 52597
+      },
+      {
+        "name": "cleanup-general-e2e-database",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "Dropped tracked general E2E database podwise_e2e_93bef8dc0ec348d880c6 and removed its metadata.\r\n",
+        "durationMs": 496
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "C:\\nvm4w\\nodejs\\node.EXE",
+        "args": [
+          "scripts/setup-e2e-general.mjs"
+        ],
+        "cwd": "C:\\Users\\ANJALI\\Desktop\\Podwise",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "typecheck",
+        "resolvedExecutable": "C:\\Users\\ANJALI\\AppData\\Roaming\\npm\\npm.CMD",
+        "args": [
+          "run",
+          "typecheck"
+        ],
+        "cwd": "C:\\Users\\ANJALI\\Desktop\\Podwise",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "lint",
+        "resolvedExecutable": "C:\\Users\\ANJALI\\AppData\\Roaming\\npm\\npm.CMD",
+        "args": [
+          "run",
+          "lint"
+        ],
+        "cwd": "C:\\Users\\ANJALI\\Desktop\\Podwise",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Users\\ANJALI\\AppData\\Roaming\\npm\\npm.CMD",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\Users\\ANJALI\\Desktop\\Podwise",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "health-endpoint-200",
+        "resolvedExecutable": "C:\\nvm4w\\nodejs\\node.EXE",
+        "args": [
+          "scripts/start-e2e-server.mjs",
+          "general"
+        ],
+        "cwd": "C:\\Users\\ANJALI\\Desktop\\Podwise",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "cleanup-general-e2e-database",
+        "resolvedExecutable": "C:\\nvm4w\\nodejs\\node.EXE",
+        "args": [
+          "scripts/cleanup-e2e.mjs",
+          "general"
+        ],
+        "cwd": "C:\\Users\\ANJALI\\Desktop\\Podwise",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}
