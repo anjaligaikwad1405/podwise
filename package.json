@@ -12,6 +12,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
+    "test:e2e:enforced": "node scripts/run-e2e-enforced.mjs",
+    "test:e2e:enforced:cleanup": "node scripts/cleanup-e2e-enforced.mjs",
     "postinstall": "prisma generate",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
